@@ -71,16 +71,32 @@
 
 ```
 
+## 克隆项目
+
+```
+git clone https://github.com/CHMOSE023/Arch3D.git
+```
+
 ## 项目构建
 
-### 1.构建 sdk
+### 1.安装依赖
+
+```
+# 如果 pnpm 还没有安装，请运行此命令
+npm install -g pnpm
+
+# 在 Monorepo 根目录下运行此命令
+pnpm install
+```
+
+### 2.构建 sdk
 
 ```
 cd apps/sdk
 pnpm run build
 ```
 
-### 2.运行 editor
+### 3.运行 editor
 
 ```
 cd ../..
