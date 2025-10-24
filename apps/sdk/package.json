@@ -1,0 +1,40 @@
+{
+  "name": "@arch3d/sdk",
+  "version": "1.0.0",
+  "main": "dist/arch3d-sdk.cjs.js",
+  "module": "dist/arch3d-sdk.es.js",
+  "types": "dist/index.d.mts",
+  "scripts": {
+    "dev": "vite",
+    "build:types": "tsup src/index.ts --dts-only --dts --format esm --external 'react' --external 'react-dom'",
+    "build:js": "vite build",
+    "build": "  pnpm run build:js && pnpm run build:types  ",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.6",
+    "@react-three/fiber": "^9.4.0",
+    "@tailwindcss/vite": "^4.1.16",
+    "cesium": "^1.113.0",
+    "tailwindcss": "^4.1.16",
+    "three": "^0.160.1"
+  },
+  "peerDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "tsup": "^8.5.0",
+    "typescript": "^5.3.3",
+    "vite": "^7.1.12"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
