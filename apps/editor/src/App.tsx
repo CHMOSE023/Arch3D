@@ -1,21 +1,28 @@
-import { useEffect } from 'react';
-import { logSdkVersion, Viewport } from '@arch3d/sdk';
-
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import routes from "@/routes";
+import React from "react";
 function App() {
-  // 1. 调用 sdk 中的函数进行测试
-  useEffect(() => {
-    logSdkVersion(); // 应该会在浏览器控制台打印版本信息
-  }, []);
   return (
-    <div className='w-dvw h-dvh bg-gray-900 text-white'>
-      <h1>Arch3D Editor 主界面</h1>
-      {/* 2. 渲染 sdk 提供的 Viewport 组件 */}
-      <div >
-        <Viewport width="100%" height="100%" showDebugInfo={true} />
-      </div>
-
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {
+          routes.map((route, index) => {
+            const Layout = route.layout || React.Fragment;  // 如果没有指定布局，则使用默认的 React.Fragment（即无布局）
+            return (
+              <Route
+                key={index}
+                path={route.path}
+                element={
+                  <Layout>
+                    {route.element}
+                  </Layout>
+                }
+              />
+            );
+          })
+        }
+      </Routes>
+    </BrowserRouter>
   )
 }
-
 export default App

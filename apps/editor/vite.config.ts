@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import path from 'node:path';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -20,10 +21,14 @@ export default defineConfig({
     host: '0.0.0.0',
     // 设置端口号
     port: 7777,
-
     // 确保 Monorepo 软链接工作所需的配置（如果您在 apps/editor 中）
     fs: {
       allow: ['..', '../..'],
+    },
+  },
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'), // 👈 把 @ 指向 src 目录
     },
   },
 })
