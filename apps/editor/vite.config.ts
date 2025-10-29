@@ -20,7 +20,7 @@ export default defineConfig({
     // 监听所有网络接口，允许局域网访问
     host: '0.0.0.0',
     // 设置端口号
-    port: 7777,
+    port: 8888,
     // 确保 Monorepo 软链接工作所需的配置（如果您在 apps/editor 中）
     fs: {
       allow: ['..', '../..'],

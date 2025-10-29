@@ -5,6 +5,7 @@ const Project = lazy(() => import("@/views/home/project"));
 const DataCenter = lazy(() => import("@/views/home/dataCenter"));
 const AssetsCenter = lazy(() => import("@/views/home/assetsCenter"));
 const SettingCenter = lazy(() => import("@/views/home/settingCenter"));
+const Editor = lazy(() => import("@/views/editor"));
 
 export interface RouteItem {
     path: string;
@@ -44,6 +45,16 @@ const Routes: RouteItem[] = [
         layout: HomeLayout,
         element: <SettingCenter />,
         title: "设置中心",
+    },
+    {
+        path: "/editor",
+        element: <Editor />,
+        title: "编辑",
+    },
+    {
+        path: "/editor/:projectId?",
+        element: <Editor />,
+        title: "编辑",
     }
 ];
 

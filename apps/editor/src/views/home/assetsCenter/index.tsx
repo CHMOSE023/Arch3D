@@ -1,4 +1,3 @@
-
 function AssetsCenter() {
     return (
         <div>
@@ -6,5 +5,4 @@ function AssetsCenter() {
         </div>
     )
 }
-
 export default AssetsCenter
