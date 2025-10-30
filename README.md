@@ -103,3 +103,11 @@ cd ../..
 cd apps/editor
 pnpm run dev --filter editor
 ```
+
+### 4. Node 版本
+
+```
+nvm install 23
+nvm use 23
+node -v  # 确认是 23.x
+```

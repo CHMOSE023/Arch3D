@@ -3,16 +3,16 @@ import type { ModelData, ModelType } from "../types/modelData";
 
 interface EditorStore {
     models: ModelData[];
-    selectedId?: string;
+    selectedId: string | null;
     addModel: (type: ModelType) => void;
     deleteModel: (id: string) => void;
     updateModel: (id: string, partial: Partial<ModelData>) => void;
-    selectModel: (id?: string) => void;
+    selectModel: (id: string | null) => void;
 }
 
 export const useEditorStore = create<EditorStore>((set, get) => ({
     models: [],
-    selectedId: undefined,
+    selectedId: null,
     addModel: (type: ModelType) =>
         set((state) => ({
             models: [
@@ -23,19 +23,18 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
                     position: [0, 0, 0],
                     rotation: [0, 0, 0],
                     scale: [1, 1, 1],
+                    color: "skyblue",
                 },
             ],
         })),
-    deleteModel: (id) =>
+    deleteModel: (id: string) =>
         set((state) => ({
             models: state.models.filter((m) => m.id !== id),
-            selectedId: state.selectedId === id ? undefined : state.selectedId,
+            selectedId: state.selectedId === id ? null : state.selectedId,
         })),
-    updateModel: (id, partial) =>
+    updateModel: (id: string, partial: Partial<ModelData>) =>
         set({
-            models: get().models.map((m) =>
-                m.id === id ? { ...m, ...partial } : m
-            ),
+            models: get().models.map((m) => (m.id === id ? { ...m, ...partial } : m)),
         }),
-    selectModel: (id) => set({ selectedId: id }),
+    selectModel: (id: string | null) => set({ selectedId: id }),
 }));
