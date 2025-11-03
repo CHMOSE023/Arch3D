@@ -1,40 +1,49 @@
-// Arch3D/apps/sdk/vite.config.ts 
-import { defineConfig } from "vite"
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import * as path from 'path';
+import { defineConfig, PluginOption } from "vite";
+import path from "path";
+import dts from "vite-plugin-dts";
+import copy from 'rollup-plugin-copy'; // 使用 rollup 官方 copy 插件
 
 export default defineConfig({
-    plugins: [react(), tailwindcss()],
     build: {
         // 启用库模式
         lib: {
-            entry: path.resolve(__dirname, 'src/index.ts'),
-            name: 'Arch3DSdk',
-            fileName: (format) => `arch3d-sdk.${format}.js`,
+            entry: path.resolve(__dirname, "lib/index.ts"),
+            name: "Arch3D",
+            fileName: (format) => `arch3d.${format}.js`,
+            formats: ["es", "umd"],
         },
+        outDir: "dist",
+        sourcemap: false,
+        chunkSizeWarningLimit: 1024 * 6, // chunk 警告大小
         rollupOptions: {
-            // 确保外部化处理那些你不想打包进库的依赖
-            external: [
-                'react',
-                'react-dom',
-                'three',
-                'cesium',
-                '@react-three/fiber'
+            plugins: [
+                copy({
+                    targets: [
+                        { src: 'types/*', dest: 'dist/types' }, // 把 d.ts 复制到 dist
+                    ],
+                    hook: 'writeBundle',
+                }),
             ],
-            output: {
-                // 在 UMD/IIFE 构建模式下为这些外部化的依赖提供一个全局变量
-                globals: {
-                    react: 'React',
-                    'react-dom': 'ReactDOM',
-                    three: 'THREE',
-                },
-            },
         },
+    },
+    plugins: [
+        dts({
+            tsconfigPath: "./tsconfig.json",
+            outDir: "types", // ✅ 类型文件输出到 types
+            insertTypesEntry: true,
+            rollupTypes: false,
+            include: ["lib"] // 只处理 lib 下的 TS
+        })
+    ],
+    resolve: {
+        alias: {
+            "@": path.resolve(__dirname, "./lib"),
+        },
+        extensions: [".mjs", ".js", ".ts", ".jsx", ".tsx", ".json"],
     },
     server: {
         fs: {
-            allow: ['../..'], // 允许访问 Monorepo 根目录
+            allow: ["../.."], // 允许访问 Monorepo 根目录
         },
     },
 });

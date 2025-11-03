@@ -1,40 +1,39 @@
 // Arch3D/apps/sdk/tsconfig.json
-{
-  // 继承 Monorepo 根目录的通用设置
-  "extends": "../../tsconfig.base.json", 
-  
+{  
   "compilerOptions": {
-    // ----------------------------------------------------
-    // 关键修正：必须显式覆盖根配置中的 noEmit
-    // ----------------------------------------------------
-    "noEmit": false, 
-    
-    // ----------------------------------------------------
-    // 库构建设置：仅生成类型文件
-    // ----------------------------------------------------
-    "declaration": true,
-    // 告诉 tsc 只生成 .d.ts 文件，这是生成类型的核心
-    "emitDeclarationOnly": true, 
-    
-    // 模块目标：保持 ESNext，兼容 vite 的 bundler 模式
-    "module": "ESNext", 
-    "moduleResolution": "bundler", 
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "module": "esnext",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "noImplicitAny": false,
 
-    // 文件路径
-    "outDir": "./dist",
-    "rootDir": "./src", 
-    
-    // 保持您的其他设置
-    "target": "ES2020", 
-    "jsx": "react-jsx",
-    "lib": ["DOM", "DOM.Iterable", "ESNext"]
+    /* Bundler mode */
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+
+    "baseUrl": ".",
+    "types": [],
+    "typeRoots": ["./node_modules/@types/", "./types/"],
+    "paths": {
+        "@/*": [
+            "./lib/*"
+        ]
+    },
+    "emitDeclarationOnly": true, // 只输出声明文件(ts 产物)
+    "declaration": true, // 自动生成声明文件
+    "declarationDir": "types", // 声明文件生成的目录
+    "allowUmdGlobalAccess":true
   },
-  
-  "include": [
-    "src/**/*"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist"
-  ]
+  "include": ["lib","types"],
+  "exclude": ["node_modules",  "dist"]
 }

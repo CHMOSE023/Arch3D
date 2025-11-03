@@ -1,35 +1,37 @@
 {
-  "name": "@arch3d/sdk",
+  "name": "@arch3d/engine",
   "version": "1.0.0",
-  "main": "dist/arch3d-sdk.cjs.js",
-  "module": "dist/arch3d-sdk.es.js",
-  "types": "dist/index.d.mts",
+  "main": "dist/arch3d.umd.js",
+  "module": "dist/arch3d.es.js",
+  "types": "dist/types/index.d.ts",
   "scripts": {
     "dev": "vite",
-    "build:types": "tsup src/index.ts --dts-only --dts --format esm --external 'react' --external 'react-dom'",
-    "build:js": "vite build",
-    "build": "  pnpm run build:js && pnpm run build:types  ",
-    "clean": "rimraf dist"
+    "build": "tsc && vite build"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.6",
-    "@react-three/fiber": "^9.4.0",
-    "@tailwindcss/vite": "^4.1.16",
-    "cesium": "^1.113.0",
-    "tailwindcss": "^4.1.16",
-    "three": "^0.160.1"
-  },
-  "peerDependencies": {
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "3d-tiles-renderer": "^0.4.16",
+    "@babel/runtime": "7.27.0",
+    "@dxfom/mtext": "^0.3.2",
+    "camera-controls": "^2.9.0",
+    "js-base64": "^3.7.7",
+    "jszip": "^3.10.1",
+    "localforage": "^1.10.0",
+    "pako": "^2.1.0",
+    "signals": "^1.0.0",
+    "three": "^0.176.0",
+    "three-gpu-pathtracer": "^0.0.22",
+    "three-mesh-bvh": "^0.9.0",
+    "three-viewport-gizmo": "^2.0.2",
+    "web-ifc-three": "^0.0.126"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",
+    "@types/node": "^24.10.0",
     "@types/three": "^0.180.0",
-    "@vitejs/plugin-react": "^5.0.4",
-    "tsup": "^8.5.0",
+    "rollup-plugin-copy": "^3.5.0",
+    "rollup-plugin-visualizer": " ^6.0.1",
     "typescript": "^5.3.3",
-    "vite": "^7.1.12"
+    "vite": "^7.1.7",
+    "vite-plugin-dts": "^4.5.4"
   },
   "files": [
     "dist"

@@ -3,7 +3,7 @@ import * as Layout from './layouts';
 function Editor() {
     const params = useParams<{ projectId?: string }>();
     const projectId = (params.projectId || "").toLowerCase();
-    console.log(projectId);
+    console.log('projectId', projectId);
     return (
         <div className="w-dvw h-dvh relative flex flex-col overflow-hidden">
             <header className="h-12 border-b border-gray-200 flex items-center justify-between px-2">
