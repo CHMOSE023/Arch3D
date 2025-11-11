@@ -24,7 +24,13 @@ function Editor() {
                 <aside className="border-l border-gray-200 w-75" >
                     <Layout.Sidebar />
                 </aside>
+
+
             </div>
+            {/* 右侧栏 */}
+            <aside className=" absolute bottom-0 border-gray-200 w-75" >
+                <Layout.Footer />
+            </aside>
 
         </div>
     )
